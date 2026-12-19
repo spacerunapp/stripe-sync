@@ -23,6 +23,6 @@
     "@types/bun": "^1.2.0",
     "@types/pg": "^8.11.10",
     "stripe": "^17.5.0",
-    "typescript": "^5.7.3"
+    "typescript": "^7.0.2"
   }
 }
