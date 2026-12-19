@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 ARG BUN_VERSION=1.4
 
-FROM oven/bun:${BUN_VERSION} AS deps
+FROM oven/bun:${BUN_VERSION}-alpine AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
-FROM oven/bun:${BUN_VERSION}-slim
-# The base image lags Debian security fixes; the CI scan fails on fixed HIGH/CRITICAL findings.
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+FROM oven/bun:${BUN_VERSION}-alpine
+# The base image lags Alpine security fixes; the CI scan fails on fixed HIGH/CRITICAL findings.
+RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production PORT=8445
 COPY --from=deps /app/node_modules node_modules

@@ -1,0 +1,7 @@
+vulnerabilities:
+  # busybox fixes are in Alpine's advisory data but not yet in the 3.24 repo, so apk upgrade cannot apply them.
+  # The service never runs busybox utilities (no shell entrypoint, bun only); expiry forces a re-check.
+  - id: CVE-2026-124747
+    expired_at: 2027-01-31
+  - id: CVE-2026-38754
+    expired_at: 2027-01-31

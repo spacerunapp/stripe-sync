@@ -53,6 +53,7 @@ jobs:
           image-ref: stripe-sync:ci
           severity: CRITICAL,HIGH
           ignore-unfixed: true
+          trivyignores: .trivyignore.yaml
           exit-code: "1"
 
   # Tags: <engine version> (latest build for it), <engine version>-<sha> (immutable), latest.
