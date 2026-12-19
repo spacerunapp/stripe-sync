@@ -1,0 +1,28 @@
+{
+  "name": "stripe-sync",
+  "private": true,
+  "type": "module",
+  "description": "Mirrors Stripe data into Postgres: signed webhook ingress plus scheduled backfill, built on @stripe/sync-engine.",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test"
+  },
+  "engines": { "bun": ">=1.2" },
+  "dependencies": {
+    "@stripe/sync-engine": "1.0.32",
+    "hono": "^4.6.14",
+    "pg": "^8.13.1",
+    "pino": "^10.4.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@types/bun": "^1.2.0",
+    "@types/pg": "^8.11.10",
+    "stripe": "^17.5.0",
+    "typescript": "^5.7.3"
+  }
+}
