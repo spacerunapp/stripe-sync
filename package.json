@@ -19,7 +19,7 @@
     "pino": "^10.4.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
+    "@biomejs/biome": "2.6.11",
     "@types/bun": "^1.2.0",
     "@types/pg": "^8.11.10",
     "stripe": "^17.5.0",
