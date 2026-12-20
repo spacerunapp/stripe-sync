@@ -31,8 +31,8 @@ function readInteger(env: Env, name: string, fallback: number): number {
 export function loadConfig(env: Env): SyncConfig {
   // The generated checkout_sessions columns (payment_status) depend on this version; the library default 2020-08-27 lacks them.
   const stripeApiVersion = env.STRIPE_API_VERSION || "2025-02-24";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(stripeApiVersion)) {
-    throw new Error(`STRIPE_API_VERSION must be YYYY-MM-DD, got "${stripeApiVersion}"`);
+  if (!/^\d{4}-\d{2}-\d{2}(\.[a-z]+)?$/.test(stripeApiVersion)) {
+    throw new Error(`STRIPE_API_VERSION must be YYYY-MM-DD[.codename], got "${stripeApiVersion}"`);
   }
 
   // Interpolated into quoted SQL identifiers, so restrict it.

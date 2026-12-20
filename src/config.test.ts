@@ -24,8 +24,14 @@ describe("loadConfig", () => {
     expect(() => loadConfig({ ...base, API_KEY: "" })).toThrow("Missing env: API_KEY");
   });
 
-  test("rejects a suffixed api version", () => {
-    expect(() => loadConfig({ ...base, STRIPE_API_VERSION: "2025-02-24.acacia" })).toThrow(
+  test("accepts a codename-suffixed api version", () => {
+    expect(loadConfig({ ...base, STRIPE_API_VERSION: "2025-02-24.acacia" }).stripeApiVersion).toBe(
+      "2025-02-24.acacia",
+    );
+  });
+
+  test("rejects a malformed api version", () => {
+    expect(() => loadConfig({ ...base, STRIPE_API_VERSION: "2025-02-24.Acacia!" })).toThrow(
       "YYYY-MM-DD",
     );
   });
