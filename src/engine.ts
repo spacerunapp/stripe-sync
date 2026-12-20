@@ -3,10 +3,12 @@ import type { Logger } from "pino";
 import type { SyncConfig } from "./config";
 
 export async function createEngine(config: SyncConfig, logger: Logger): Promise<StripeSync> {
+  // The OpenAPI spec resolver only accepts YYYY-MM-DD; the Stripe client needs the full name (e.g. 2025-02-24.acacia).
+  const specVersion = config.stripeApiVersion.split(".")[0] as string;
   await runMigrations({
     databaseUrl: config.databaseUrl,
     schemaName: config.schemaName,
-    stripeApiVersion: config.stripeApiVersion,
+    stripeApiVersion: specVersion,
     openApiCacheDir: config.openApiCacheDir,
     logger,
   });
