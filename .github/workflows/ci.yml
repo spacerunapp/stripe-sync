@@ -27,7 +27,7 @@ jobs:
     env:
       TEST_DATABASE_URL: postgres://postgres:ci@localhost:5432/ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       # The image version is the engine version, so the dependency must be an exact pin.
       - run: jq -er '.dependencies["@stripe/sync-engine"] | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' package.json
@@ -39,7 +39,7 @@ jobs:
   image:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
         with:
@@ -65,7 +65,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: engine
         run: echo "version=$(jq -r '.dependencies["@stripe/sync-engine"]' package.json)" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-qemu-action@v3
