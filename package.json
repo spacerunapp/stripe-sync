@@ -22,7 +22,7 @@
     "@biomejs/biome": "1.9.4",
     "@types/bun": "^1.2.0",
     "@types/pg": "^8.11.10",
-    "stripe": "^17.5.0",
+    "stripe": "^23.4.0",
     "typescript": "^5.7.3"
   }
 }
